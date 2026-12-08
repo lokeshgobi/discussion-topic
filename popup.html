@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Saveetha AI</title>
+
+  <link
+    rel="stylesheet"
+    href="popup.css"
+  >
+
+</head>
+
+<body>
+
+  <main class="app">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+      <div class="brand">
+
+        <div class="brand-icon">
+          ✨
+        </div>
+
+        <div>
+
+          <h1>Saveetha AI</h1>
+
+          <p>
+            Student Discussion Assistant
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="model-badge">
+        Gemini
+      </div>
+
+    </header>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress">
+
+      <div
+        id="indicator1"
+        class="step active"
+      >
+        1
+      </div>
+
+      <div class="progress-line"></div>
+
+      <div
+        id="indicator2"
+        class="step"
+      >
+        2
+      </div>
+
+    </div>
+
+
+    <!-- ============================================= -->
+    <!-- SLIDE 1 -->
+    <!-- ============================================= -->
+
+    <section
+      id="slide1"
+      class="slide active"
+    >
+
+      <div class="hero-icon">
+        🔑
+      </div>
+
+      <h2>
+        Gemini API
+      </h2>
+
+      <p class="description">
+
+        Enter your Gemini API key to generate
+        student-style academic discussions.
+
+      </p>
+
+
+      <label for="apiKey">
+        Gemini API Key
+      </label>
+
+
+      <div class="api-input">
+
+        <input
+          id="apiKey"
+          type="password"
+          placeholder="Paste Gemini API key"
+          autocomplete="off"
+        >
+
+        <button
+          id="toggleKey"
+          class="icon-button"
+          type="button"
+        >
+          👁
+        </button>
+
+      </div>
+
+
+      <button
+        id="saveApi"
+        class="primary-button"
+        type="button"
+      >
+        Save API Key
+      </button>
+
+
+      <p
+        id="apiStatus"
+        class="status"
+      ></p>
+
+
+      <div class="security-box">
+
+        🔒
+
+        <span>
+          Your API key is stored locally in Chrome.
+        </span>
+
+      </div>
+
+
+      <button
+        id="nextButton"
+        class="secondary-button"
+        type="button"
+      >
+        Continue →
+      </button>
+
+    </section>
+
+
+    <!-- ============================================= -->
+    <!-- SLIDE 2 -->
+    <!-- ============================================= -->
+
+    <section
+      id="slide2"
+      class="slide"
+    >
+
+      <div class="hero-icon">
+        💬
+      </div>
+
+
+      <h2>
+        Discussion Generator
+      </h2>
+
+
+      <p class="description">
+
+        Choose how many discussions you want
+        and enter your topic.
+
+      </p>
+
+
+      <!-- NUMBER OF DISCUSSIONS -->
+
+      <label for="discussionCount">
+        Number of Discussions
+      </label>
+
+
+      <input
+        id="discussionCount"
+        type="number"
+        min="1"
+        max="20"
+        value="10"
+        placeholder="Enter number"
+      >
+
+
+      <small class="input-help">
+        Choose between 1 and 20 discussions.
+      </small>
+
+
+      <!-- TOPIC -->
+
+      <label for="topic">
+        Topic / Question
+      </label>
+
+
+      <textarea
+        id="topic"
+        rows="4"
+        maxlength="1500"
+        placeholder="Example: What are the ways to overcome Data Hazards with Dynamic Scheduling?"
+      ></textarea>
+
+
+      <!-- GENERATE -->
+
+      <button
+        id="generateButton"
+        class="primary-button"
+        type="button"
+      >
+        ✨ Generate Discussions
+      </button>
+
+
+      <!-- LOADING -->
+
+      <div
+        id="loading"
+        class="loading hidden"
+      >
+
+        <div class="spinner"></div>
+
+        <span>
+          Generating...
+        </span>
+
+      </div>
+
+
+      <!-- STATUS -->
+
+      <p
+        id="generateStatus"
+        class="status"
+      ></p>
+
+
+      <!-- GENERATED DISCUSSIONS -->
+
+      <div
+        id="discussionsContainer"
+        class="hidden"
+      >
+
+        <div class="discussion-header">
+
+          <div>
+
+            <h3>
+              Generated Discussions
+            </h3>
+
+            <span id="discussionCountLabel">
+              10 discussions
+            </span>
+
+          </div>
+
+
+          <button
+            id="sendAll"
+            class="send-all"
+            type="button"
+          >
+            Send All
+          </button>
+
+        </div>
+
+
+        <div
+          id="discussions"
+          class="discussions"
+        ></div>
+
+      </div>
+
+
+      <button
+        id="backButton"
+        class="secondary-button"
+        type="button"
+      >
+        ← Back
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <script src="popup.js"></script>
+
+</body>
+
+</html>

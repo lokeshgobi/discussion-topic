@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Saveetha AI Discussion Assistant",
+  "version": "5.0.0",
+  "description": "Generate short student-style academic discussions using Gemini and automatically send them to Saveetha Learner.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://learner.saveetha.in/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_title": "Saveetha AI Discussion Assistant",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://learner.saveetha.in/academics/studentsubjects/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
